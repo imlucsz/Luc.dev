@@ -64,16 +64,42 @@ export function TechStack() {
   useEffect(() => {
     setPoints(createPoints(rotation.current.x, rotation.current.y));
     let animationFrame = 0;
-    const animate = () => {
+    let previousTime = 0;
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (animationFrame !== 0) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = 0;
+        }
+      } else {
+        previousTime = 0;
+        if (animationFrame === 0) {
+          animationFrame = requestAnimationFrame(animate);
+        }
+      }
+    };
+
+    const animate = (time: number) => {
+      const delta = previousTime === 0 ? 0 : Math.min((time - previousTime) / 1000, 0.05);
+      previousTime = time;
+
       if (!pointer.current.active) {
-        rotation.current.y += 0.0025;
-        rotation.current.x += 0.0007;
+        // Frame-rate independent rotation speed: 0.25 rad/s for y, 0.07 rad/s for x
+        rotation.current.y += 0.25 * delta;
+        rotation.current.x += 0.07 * delta;
         setPoints(createPoints(rotation.current.x, rotation.current.y));
       }
       animationFrame = requestAnimationFrame(animate);
     };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     animationFrame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animationFrame);
+
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      cancelAnimationFrame(animationFrame);
+    };
   }, []);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {

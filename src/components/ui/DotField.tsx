@@ -171,17 +171,32 @@ export const DotField = memo(
 
       const speedInterval = setInterval(updateMouseSpeed, 20);
 
-      let frameCount = 0;
+      let lastTime = 0;
 
-      function tick() {
+      function handleVisibilityChange() {
+        if (document.hidden) {
+          if (rafRef.current !== null) {
+            cancelAnimationFrame(rafRef.current);
+            rafRef.current = null;
+          }
+        } else {
+          lastTime = 0;
+          if (rafRef.current === null) {
+            rafRef.current = requestAnimationFrame(tick);
+          }
+        }
+      }
+
+      function tick(time: number) {
         if (!ctx) return;
-        frameCount++;
+        const delta = lastTime === 0 ? 0 : Math.min((time - lastTime) / 1000, 0.05);
+        lastTime = time;
         const dots = dotsRef.current;
         const m = mouseRef.current;
         const { w, h } = sizeRef.current;
         const p = propsRef.current;
         const len = dots.length;
-        const t = frameCount * 0.02;
+        const t = time * 0.001; // time in seconds
 
         const targetEngagement = Math.min(m.speed / 5, 1);
         engagement.current += (targetEngagement - engagement.current) * 0.06;
@@ -255,7 +270,8 @@ export const DotField = memo(
           }
 
           if (p.sparkle) {
-            const hash = ((i * 2654435761) ^ (frameCount >> 3)) >>> 0;
+            // Sparkle based on time and position for consistent effect
+            const hash = ((i * 2654435761) ^ ((time * 0.001) * 10)) >>> 0;
             if (hash % 100 < 3) {
               ctx.moveTo(drawX + rad * 1.8, drawY);
               ctx.arc(drawX, drawY, rad * 1.8, 0, TWO_PI);
@@ -277,6 +293,7 @@ export const DotField = memo(
       doResize();
       window.addEventListener("resize", resize);
       window.addEventListener("mousemove", onMouseMove, { passive: true });
+      document.addEventListener("visibilitychange", handleVisibilityChange);
       rafRef.current = requestAnimationFrame(tick);
 
       rebuildRef.current = () => {
@@ -290,6 +307,7 @@ export const DotField = memo(
         clearTimeout(resizeTimer);
         window.removeEventListener("resize", resize);
         window.removeEventListener("mousemove", onMouseMove);
+        document.removeEventListener("visibilitychange", handleVisibilityChange);
       };
     }, []);
 

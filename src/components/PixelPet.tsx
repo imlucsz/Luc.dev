@@ -59,6 +59,20 @@ export function PixelPet() {
       pet.style.transform = `translate3d(${positionRef.current}px, 0, 0)`;
     };
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (animationFrameRef.current !== null) {
+          window.cancelAnimationFrame(animationFrameRef.current);
+          animationFrameRef.current = null;
+        }
+      } else {
+        previousTime = 0;
+        if (!animationFrameRef.current) {
+          animationFrameRef.current = window.requestAnimationFrame(animate);
+        }
+      }
+    };
+
     const animate = (time: number) => {
       const delta = previousTime === 0 ? 0 : Math.min((time - previousTime) / 1000, 0.05);
       previousTime = time;
@@ -127,11 +141,13 @@ export function PixelPet() {
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     window.addEventListener("resize", handleResize);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     animationFrameRef.current = window.requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (animationFrameRef.current !== null) {
         window.cancelAnimationFrame(animationFrameRef.current);
       }

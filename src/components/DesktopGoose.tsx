@@ -440,6 +440,11 @@ export function DesktopGoose({
     }
 
     const state = gooseRef.current;
+    if (reducedMotion) {
+      state.mode = "IDLE";
+      state.velocity = { x: 0, y: 0 };
+      state.timer = 0;
+    }
     const clamp = (value: number, min: number, max: number) =>
       Math.max(min, Math.min(max, value));
     const clampPosition = () => {
@@ -544,10 +549,24 @@ export function DesktopGoose({
     const onPointerMove = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       pointerRef.current = { x: event.clientX, y: event.clientY };
+      state.mode = "CHASE_MOUSE";
+      state.timer = 3_000;
+      state.targetPos = { ...pointerRef.current };
+
+      if (
+        reducedMotion &&
+        !paused &&
+        !document.hidden &&
+        frameRef.current === null
+      ) {
+        lastFrameRef.current = 0;
+        frameRef.current = window.requestAnimationFrame(animate);
+      }
     };
 
     const updateAI = (deltaTime: number) => {
       if (state.mode === "IDLE") {
+        if (reducedMotion) return;
         state.timer -= deltaTime;
 
         if (Math.random() < 0.02 * (deltaTime / (1000 / 60))) {
@@ -556,13 +575,6 @@ export function DesktopGoose({
         }
 
         if (state.timer <= 0) {
-          if (pointerRef.current && Math.random() < 0.3) {
-            state.mode = "CHASE_MOUSE";
-            state.timer = 4_000 + Math.random() * 3_000;
-            state.targetPos = { ...pointerRef.current };
-            return;
-          }
-
           const scale = settingsRef.current.size / MODEL_SIZE;
           const minX = 11 * scale;
           const maxX = window.innerWidth - 29 * scale;
@@ -587,16 +599,6 @@ export function DesktopGoose({
       }
 
       if (state.mode === "WANDER") {
-        if (
-          pointerRef.current &&
-          Math.random() < 0.005 * (deltaTime / (1000 / 60))
-        ) {
-          state.mode = "CHASE_MOUSE";
-          state.timer = 3_000;
-          state.targetPos = { ...pointerRef.current };
-          return;
-        }
-
         if (vMag(vSub(state.targetPos, state.position)) < 15) {
           state.mode = "IDLE";
           state.timer = 2_000 + Math.random() * 3_000;
@@ -626,7 +628,11 @@ export function DesktopGoose({
         lastFrameRef.current = 0;
         return;
       }
-      if (!paused && !reducedMotion && frameRef.current === null) {
+      if (
+        !paused &&
+        !reducedMotion &&
+        frameRef.current === null
+      ) {
         lastFrameRef.current = 0;
         frameRef.current = window.requestAnimationFrame(animate);
       }
@@ -710,7 +716,16 @@ export function DesktopGoose({
       );
       stepPhaseRef.current += delta * (walkingRef.current ? 13 : 2);
       render(time);
-      frameRef.current = window.requestAnimationFrame(animate);
+      if (
+        !reducedMotion ||
+        state.mode !== "IDLE" ||
+        vMag(state.velocity) > 0.05
+      ) {
+        frameRef.current = window.requestAnimationFrame(animate);
+      } else {
+        frameRef.current = null;
+        lastFrameRef.current = 0;
+      }
     };
 
     const onResize = () => {

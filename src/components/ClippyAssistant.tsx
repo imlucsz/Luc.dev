@@ -1,22 +1,57 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { clippyPhrases, getRandomClippyPhrase } from "@/data/clippy";
 
 export function ClippyAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [phrase, setPhrase] = useState(clippyPhrases[0]);
+  const intervalIdRef = useRef<number | null>(null);
 
   const changePhrase = useCallback(() => {
     setPhrase((currentPhrase) => getRandomClippyPhrase(currentPhrase));
   }, []);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      // Clear any existing interval
+      if (intervalIdRef.current !== null) {
+        window.clearInterval(intervalIdRef.current);
+        intervalIdRef.current = null;
+      }
+      return;
+    }
 
-    const intervalId = window.setInterval(changePhrase, 10_000);
-    return () => window.clearInterval(intervalId);
+    // We are open and want to manage the interval based on visibility
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (intervalIdRef.current !== null) {
+          window.clearInterval(intervalIdRef.current);
+          intervalIdRef.current = null;
+        }
+      } else {
+        // If we don't have an interval, start one
+        if (intervalIdRef.current === null) {
+          intervalIdRef.current = window.setInterval(changePhrase, 10_000);
+        }
+      }
+    };
+
+    // Set up the event listener
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    // Initialize based on current visibility
+    handleVisibilityChange(); // This will start the interval if visible, or do nothing if hidden
+
+    return () => {
+      // Clean up interval and event listener
+      if (intervalIdRef.current !== null) {
+        window.clearInterval(intervalIdRef.current);
+        intervalIdRef.current = null;
+      }
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
   }, [changePhrase, isOpen]);
 
   return (
