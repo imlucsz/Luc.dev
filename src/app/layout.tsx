@@ -17,8 +17,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lucas Araujo de Souza | Backend Developer",
-  description: "I'm a backend developer with experience in building scalable and maintainable applications.",
+  metadataBase: new URL("https://luc-dev-delta.vercel.app"),
+  title: "Lucas Araujo de Souza | Backend & Full-Stack Developer",
+  description:
+    "Portfólio de Lucas Araujo, desenvolvedor backend e full-stack focado em APIs, automação, IA, dados e sistemas web.",
+  openGraph: {
+    title: "Lucas Araujo de Souza | Backend & Full-Stack Developer",
+    description:
+      "Projetos com Python, TypeScript, Next.js, APIs REST, automação e IA aplicada a problemas reais.",
+    url: "https://luc-dev-delta.vercel.app",
+    siteName: "Luc.dev",
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -28,7 +39,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
       suppressHydrationWarning
     >

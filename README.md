@@ -8,12 +8,12 @@
 
 Portfólio profissional criado para apresentar minha jornada em tecnologia, meus projetos, experiência prática e habilidades como desenvolvedor. Aqui você encontra uma visão geral da minha formação acadêmica, projetos construídos, stack técnica e formas de contato.
 
-Sou estudante de Desenvolvimento de Software Multiplataforma na Fatec Itaquera e busco oportunidades em desenvolvimento Backend, Full-Stack e Engenharia de Software. Tenho foco em APIs RESTful, automação, arquitetura de software, sistemas distribuídos, bancos de dados e integração com IA.
+Sou estudante de Desenvolvimento de Software Multiplataforma na Fatec Itaquera e busco oportunidades em desenvolvimento Backend, Full-Stack, automação, IA e dados. Tenho foco em APIs RESTful, automação, bancos de dados e integração com IA.
 
 ### Disponível para
 - Estágio em desenvolvimento Backend
 - Estágio em desenvolvimento Full-Stack
-- Estágio/treinee em Engenharia de Software
+- Estágio/trainee em Engenharia de Software
 
 ### Contato
 - [LinkedIn](https://www.linkedin.com/in/imlucsz)
@@ -79,37 +79,50 @@ Além disso, a aplicação possui:
 
 ---
 
+## Estratégia do portfólio
+
+O portfólio destaca evidências verificáveis em backend, full-stack, automação, IA aplicada, bancos de dados e sistemas empresariais, com projetos acadêmicos e aplicados a problemas reais — incluindo um chatbot de WhatsApp implantado em produção, um monorepo NestJS/Prisma/PostgreSQL e ferramentas de dados e IA.
+
+---
+
 ## Projetos em destaque
 
 A estrutura de dados do portfólio inclui projetos reais desenvolvidos por mim, como:
 
-1. Sadrakinho | Chatbot de Agendamento via WhatsApp para Barbearia
-   - Automação de atendimento e agendamento por WhatsApp
-   - Integração com Twilio, MongoDB e Google Sheets
-   - Backend em Python/Flask
+1. Chatbot de Agendamento via WhatsApp para Barbearia (TCC)
+   - Automação de atendimento e agendamento por WhatsApp em barbearia real
+   - Backend em Python/Flask com Twilio, MongoDB e Google Sheets
+   - Confirmação média de agendamentos reduzida de ~15 min para 2min58s
 
-2. YOU vs. The Athlete | Plataforma Web Interativa
-   - Fan page de Penn Badgley e Stephen Curry
-   - SPA com timeline interativa, quiz e player multimídia
-   - Desenvolvimento front-end em HTML, CSS e JavaScript
+2. RePassa — Plataforma de Reuso de Materiais Educativos
+   - Monorepo full-stack: React/Vite no front, NestJS + Fastify + Prisma + PostgreSQL no back
+   - Autenticação, testes unitários/E2E, CI e Docker
+   - Papel de desenvolvedor full-stack e Scrum Master em equipe
 
-3. Tela Livre
-   - Plataforma web full-stack com controle de permissões por perfil
-   - Uso de Next.js, TypeScript, NextAuth v5 e MongoDB
-
-4. Sistema de Agendamento para Barbearia
-   - Sistema de agendamento online
-   - Backend em FastAPI + SQLAlchemy + SQLite
-   - Autenticação JWT
-
-5. Fala Fatec | Assistente de Comunicação Acadêmica com IA
+3. Fala Fatec | Assistente de Comunicação Acadêmica com IA
    - Bot via WhatsApp com IA para responder dúvidas acadêmicas
-   - Integração com Google Gemini e bridge de WhatsApp
-   - Projeto desenvolvido em hackathon
+   - API FastAPI com Google Gemini e bridge Node.js/Baileys
+   - 3º lugar no 1º Hackathon FATEC Itaquera
 
-6. Mini Kanban
-   - Kanban simples com persistência local via LocalStorage
-   - Interface organizada para produtividade pessoal
+4. Tela Livre
+   - Plataforma web full-stack com controle de permissões por perfil (RBAC)
+   - Next.js, TypeScript, NextAuth v5 e MongoDB
+
+5. Sistema de Agendamento para Barbearia — Plataforma Web
+   - Site público, portal do cliente e painel administrativo
+   - FastAPI + SQLAlchemy + Alembic, PostgreSQL/SQLite, JWT/Argon2 e LGPD
+
+6. Sentinela Alimentos — Auditoria de Compras Públicas (OpenAI DevDay Hackathon)
+   - Streamlit que une PNCP, Compras.gov.br e Portal da Transparência
+   - Regras de sinalização com evidências para revisão humana e análise com IA via OpenAI API
+
+7. Temaki House — Site Imersivo de Restaurante (entrega do Vitrion Studio)
+   - Site estático com montagem de temaki em 3D via WebGL/GLSL
+   - Tema claro/escuro e pedidos pelo WhatsApp — demo no ar
+
+Projetos adicionais incluem NomadFlow (Hack Brasil 2026), Atlas Turismo (PHP/MySQL), SaldoUp (PHP + Gemini), fan pages interativas e um Kanban front-end.
+
+Na trajetória profissional, destaco o Vitrion Studio (vitrionstudio.com.br), estúdio de soluções digitais para negócios locais do qual sou desenvolvedor web — o site da Temaki House é uma das primeiras entregas públicas.
 
 ---
 
@@ -119,7 +132,7 @@ Além dos projetos, o portfólio também destaca minhas certificações em IA, c
 
 Certificações presentes no projeto:
 - ONE | Imersão: Agentes de IA para Negócios
-- Implementação de Serviços de Inteligência Artificial em Nuvem — AI-900
+- Implantação de Serviços de IA em Nuvem — curso SENAI baseado no conteúdo Microsoft AI-900 (sem certificação oficial Microsoft)
 - Capacita+: Construa com o Gemini
 - Introduction to Cybersecurity
 
@@ -147,7 +160,11 @@ Luc.dev/
 │   │   ├── globals.css
 │   │   ├── layout.tsx
 │   │   ├── page.tsx
+│   │   ├── not-found.tsx
+│   │   ├── robots.ts
+│   │   ├── sitemap.ts
 │   │   └── projects/
+│   │       └── [slug]/page.tsx
 │   ├── components/
 │   │   ├── About.tsx
 │   │   ├── Certifications.tsx
@@ -157,6 +174,7 @@ Luc.dev/
 │   │   ├── Footer.tsx
 │   │   ├── Hero.tsx
 │   │   ├── LoadingScreen.tsx
+│   │   ├── MatrixBackground.tsx
 │   │   ├── Navbar.tsx
 │   │   ├── PixelPet.tsx
 │   │   ├── ProjectsGrid.tsx
@@ -168,6 +186,7 @@ Luc.dev/
 │   │       └── SpotlightCard.tsx
 │   ├── data/
 │   │   ├── certifications.ts
+│   │   ├── clippy.ts
 │   │   ├── loading.ts
 │   │   ├── profile.ts
 │   │   └── projects.ts

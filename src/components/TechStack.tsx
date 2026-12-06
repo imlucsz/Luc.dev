@@ -3,22 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 
 const technologies = [
-  ["Java", "java-original.svg"],
   ["Python", "python-original.svg"],
   ["TypeScript", "typescript-original.svg"],
   ["JavaScript", "javascript-original.svg"],
-  ["HTML5", "html5-original.svg"],
-  ["CSS3", "css3-original.svg"],
   ["React", "react-original.svg"],
   ["Next.js", "nextjs-original-wordmark.svg"],
   ["Node.js", "nodejs-original.svg"],
+  ["FastAPI", "fastapi-original.svg"],
   ["Flask", "flask-original.svg"],
+  ["NestJS", "nestjs-original.svg"],
+  ["PostgreSQL", "postgresql-original.svg"],
   ["MongoDB", "mongodb-original.svg"],
   ["MySQL", "mysql-original.svg"],
+  ["Prisma", "prisma-original.svg"],
+  ["Docker", "docker-original.svg"],
   ["Git", "git-original.svg"],
-  ["GitHub", "github-original.svg"],
-  ["AWS", "amazonwebservices-original-wordmark.svg"],
-  ["VS Code", "vscode-original.svg"],
+  ["Java", "java-original.svg"],
 ] as const;
 
 const iconBaseUrl = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";

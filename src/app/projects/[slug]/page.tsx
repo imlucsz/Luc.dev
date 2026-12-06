@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import {
   ArrowLeft,
   ExternalLink,
@@ -8,20 +9,38 @@ import {
   Layers,
   Cpu,
   ImageIcon,
+  Mail,
 } from "lucide-react";
-import { projects } from "@/data/projects";
+import { allProjects } from "@/data/projects";
+import { profileData } from "@/data/profile";
 
 export async function generateStaticParams() {
-  return projects.map((project) => ({
+  return allProjects.map((project) => ({
     slug: project.slug,
   }));
+}
+
+export async function generateMetadata(props: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const params = await props.params;
+  const project = allProjects.find((p) => p.slug === params.slug);
+
+  if (!project) {
+    return { title: "Projeto não encontrado | Luc.dev" };
+  }
+
+  return {
+    title: `${project.title} | Luc.dev`,
+    description: project.description,
+  };
 }
 
 export default async function ProjectDetails(props: {
   params: Promise<{ slug: string }>;
 }) {
   const params = await props.params;
-  const project = projects.find((p) => p.slug === params.slug);
+  const project = allProjects.find((p) => p.slug === params.slug);
 
   if (!project) {
     notFound();
@@ -31,14 +50,14 @@ export default async function ProjectDetails(props: {
     <main className="min-h-screen bg-zinc-950 text-zinc-100 py-12 md:py-16 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         <Link
-          href="/"
+          href="/#projects"
           className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-red-400 transition-colors mb-8 md:mb-10 group"
         >
           <ArrowLeft
             size={16}
             className="group-hover:-translate-x-1 transition-transform"
           />
-          Voltar para o início
+          Voltar para projetos
         </Link>
 
         <div className="border-b border-zinc-800/80 pb-7 mb-8 md:mb-10">
@@ -57,6 +76,18 @@ export default async function ProjectDetails(props: {
           </p>
 
           <div className="flex flex-wrap gap-3 mt-6">
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-lg bg-red-700/90 hover:bg-red-700 text-white text-sm font-medium transition-colors flex items-center gap-2 shadow-lg shadow-red-800/20"
+              >
+                <span>Repositório</span>
+                <ExternalLink size={16} />
+              </a>
+            )}
+
             {project.backendRepo && (
               <a
                 href={project.backendRepo}
@@ -210,6 +241,37 @@ export default async function ProjectDetails(props: {
                   {tag}
                 </span>
               ))}
+            </div>
+          </section>
+
+          <section className="border-t border-zinc-800/60 pt-8 mt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <Link
+              href="/#projects"
+              className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-red-400 transition-colors group"
+            >
+              <ArrowLeft
+                size={16}
+                className="group-hover:-translate-x-1 transition-transform"
+              />
+              Voltar para projetos
+            </Link>
+            <div className="flex items-center gap-4">
+              <a
+                href={profileData.links.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-100 transition-colors"
+              >
+                GitHub
+                <ExternalLink size={14} />
+              </a>
+              <a
+                href={`mailto:${profileData.links.email}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-red-700/90 hover:bg-red-700 text-white text-sm font-medium transition-colors"
+              >
+                Falar comigo
+                <Mail size={14} />
+              </a>
             </div>
           </section>
         </div>

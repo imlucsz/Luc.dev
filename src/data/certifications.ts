@@ -21,14 +21,14 @@ export const certifications: Certification[] = [
       "https://cursos.alura.com.br/immersion/certificate/07b94376-d223-453b-994f-10806ca7aaeb",
   },
   {
-    name: "Implementação de Serviços de Inteligência Artificial em Nuvem — AI-900",
+    name: "Implantação de Serviços de IA em Nuvem — conteúdo Microsoft AI-900",
     issuer: "SENAI São Paulo",
     date: "29 ago. – 5 dez. 2025 · 40 horas",
-    technology: "Microsoft Azure AI",
+    technology: "Fundamentos de IA em nuvem",
     imageUrl:
       "/certifications/Implementa%C3%A7%C3%A3o%20de%20Servi%C3%A7os%20de%20inteligencia%20artificial%20em%20nuvem%20-MICROSOFT%20AI900%20-%20senai.jpg",
     imageAlt:
-      "Certificado SENAI de Implementação de Serviços de Inteligência Artificial em Nuvem — Microsoft AI-900",
+      "Certificado do curso SENAI de Implantação de Serviços de IA em Nuvem, baseado no conteúdo Microsoft AI-900",
   },
   {
     name: "Capacita+: Construa com o Gemini",

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ArrowDown, Code2, Terminal } from "lucide-react";
+import { ArrowDown, Code2, Mail, Terminal } from "lucide-react";
 import { profileData } from "@/data/profile";
 import { ClippyAssistant } from "./ClippyAssistant";
 import { MatrixBackground } from "./MatrixBackground";
@@ -23,7 +23,7 @@ export function Hero() {
           className="inline-flex max-w-full items-center gap-2 px-3 py-1.5 rounded-full border border-red-500/20 bg-red-900/30 text-red-300 text-xs leading-snug font-mono mb-5 backdrop-blur-md"
         >
           <Terminal size={14} className="shrink-0" />
-          <span className="min-w-0">Desenvolvedor Backend & Engenharia de Software</span>
+          <span className="min-w-0">Desenvolvimento Backend, Full-Stack &amp; Automação</span>
         </motion.div>
 
         <motion.h1
@@ -41,8 +41,9 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-base md:text-lg text-zinc-300 leading-relaxed max-w-2xl mb-8"
         >
-          Construindo microsserviços, APIs RESTful robustas e sistemas
-          distribuídos escaláveis com foco em alta disponibilidade e Clean Code.
+          Construo APIs, integrações e automações com Python, TypeScript e IA
+          aplicada a problemas reais, com foco em resultado e qualidade de
+          código.
         </motion.p>
 
         <motion.div
@@ -63,6 +64,13 @@ export function Hero() {
             className="px-6 py-3 rounded-lg border border-zinc-700 bg-zinc-900/60 text-zinc-200 text-sm font-medium hover:border-red-500/40 hover:bg-zinc-800 transition-colors"
           >
             Trajetória
+          </a>
+          <a
+            href={`mailto:${profileData.links.email}`}
+            className="px-6 py-3 rounded-lg border border-zinc-700 bg-zinc-900/60 text-zinc-200 text-sm font-medium hover:border-red-500/40 hover:bg-zinc-800 transition-colors flex items-center gap-2"
+          >
+            Falar comigo
+            <Mail size={16} />
           </a>
         </motion.div>
       </div>

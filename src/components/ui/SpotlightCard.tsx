@@ -53,7 +53,7 @@ function ProjectCard({ project, dimmed, onHoverStart, onHoverEnd }: CardProps) {
     onHoverEnd();
   };
 
-  const repoUrl = project.backendRepo || project.frontendRepo;
+  const repoUrl = project.repoUrl || project.backendRepo || project.frontendRepo;
   const demoUrl = project.liveUrl;
 
   return (
