@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import Image from "next/image";
-import { Briefcase, GraduationCap } from "lucide-react";
+import { Briefcase, GraduationCap, ExternalLink } from "lucide-react";
 import { profileData } from "@/data/profile";
 
 export function Experience() {
@@ -50,7 +50,19 @@ export function Experience() {
                         />
                       </span>
                     )}
-                    <span>{exp.company}</span>
+                    {"siteUrl" in exp && exp.siteUrl ? (
+                      <a
+                        href={exp.siteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-zinc-300 hover:text-red-400 transition-colors font-medium"
+                      >
+                        {exp.company}
+                        <ExternalLink size={13} className="shrink-0" />
+                      </a>
+                    ) : (
+                      <span>{exp.company}</span>
+                    )}
                   </div>
                   <p className="text-sm text-zinc-400 leading-relaxed">
                     {exp.description}

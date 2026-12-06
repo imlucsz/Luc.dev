@@ -20,9 +20,11 @@ export const profileData = {
     {
       role: "Desenvolvedor Web",
       company: "Vitrion Studio",
+      logoUrl: "/Empresas_logos/vitrion-studio.svg",
+      siteUrl: "https://vitrionstudio.com.br/",
       period: "2026 - atual",
       description:
-        "Estúdio de soluções digitais para negócios locais: sites de uma página com identidade visual do cliente, botão de WhatsApp, ajustes para Google e planos de manutenção mensal. Desenvolvi sites e vitrines responsivas para restaurantes, barbearias, salões e outros comércios locais; o site da Temaki House é uma das primeiras entregas públicas. Site do estúdio: vitrionstudio.com.br",
+        "Estúdio de soluções digitais para negócios locais: sites de uma página com identidade visual do cliente, botão de WhatsApp, ajustes para Google e planos de manutenção mensal. Desenvolvi sites e vitrines responsivas para restaurantes, barbearias, salões e outros comércios locais; o site da Temaki House é uma das primeiras entregas públicas.",
     },
     {
       role: "Assistente Operacional",
